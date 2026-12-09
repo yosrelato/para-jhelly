@@ -6,6 +6,50 @@
     <title>Un detalle para Jhelly 💗</title>
 
     <style>
+      .ramo-sorpresa {
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        width: 85%;
+        max-width: 320px;
+        background: #fffafc;
+        padding: 25px;
+        border-radius: 25px;
+        text-align: center;
+        box-shadow: 0 10px 50px #c7437760;
+        z-index: 999;
+        pointer-events: none;
+        animation: aparecerRamo 6s ease forwards;
+      }
+
+      .ramo-sorpresa img {
+        width: 100%;
+        max-height: 280px;
+        object-fit: contain;
+      }
+
+      .ramo-sorpresa h3 {
+        color: #c74377;
+        margin-top: 15px;
+      }
+
+      @keyframes aparecerRamo {
+        0% {
+          opacity: 0;
+          transform: translate(-50%, -30%) scale(0.5);
+        }
+
+        15%,
+        80% {
+          opacity: 1;
+          transform: translate(-50%, -50%) scale(1);
+        }
+
+        100% {
+          opacity: 0;
+          transform: translate(-50%, -70%) scale(0.8);
+        }
+      }
       * {
         margin: 0;
         padding: 0;
@@ -14,29 +58,30 @@
 
       body {
         min-height: 100vh;
-        background: linear-gradient(135deg, #ffe5ee, #f9a8c8);
+        background: linear-gradient(135deg, #ffe8f1, #f5a8c8, #e9c5ef);
+        background-size: 300% 300%;
+        animation: fondo 12s infinite alternate;
         font-family: Georgia, serif;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        padding: 30px 15px;
+        padding: 35px 15px;
+        overflow-x: hidden;
       }
 
       .card {
         position: relative;
-        z-index: 1;
-        background: #fffafc;
-        width: 100%;
-        max-width: 500px;
+        z-index: 2;
+        background: #fffafcf5;
+        max-width: 650px;
+        margin: auto;
         padding: 35px 25px;
-        border-radius: 25px;
+        border-radius: 30px;
         text-align: center;
-        box-shadow: 0 15px 40px #b44b6e30;
+        border: 2px solid white;
+        box-shadow: 0 20px 60px #a93c6530;
         animation: aparecer 1.5s ease;
       }
 
       .heart {
-        font-size: 45px;
+        font-size: 50px;
         animation: latido 1.5s infinite;
       }
 
@@ -49,101 +94,272 @@
 
       h1 {
         color: #c74377;
-        font-size: 36px;
-        margin-bottom: 20px;
+        font-size: 42px;
+        margin-bottom: 10px;
+      }
+
+      .frase {
+        font-style: italic;
+        font-size: 14px;
+        margin-bottom: 25px;
       }
 
       .foto-principal {
-        width: 160px;
-        height: 160px;
+        width: 175px;
+        height: 175px;
         object-fit: cover;
         border-radius: 50%;
-        border: 5px solid #f7b5cc;
-        box-shadow: 0 5px 20px #ff9ecb50;
+        border: 6px solid #f7b5cc;
+        box-shadow: 0 0 30px #f7a3c9;
         margin-bottom: 20px;
+        cursor: pointer;
+        animation: brillo 3s infinite alternate;
       }
 
       p {
         color: #875367;
-        font-size: 17px;
-        line-height: 1.8;
+        font-size: 16px;
+        line-height: 1.9;
       }
 
       h2 {
         color: #c74377;
-        font-size: 23px;
+        font-size: 24px;
         margin: 30px 0 20px;
       }
 
-      .galeria {
-        display: flex;
-        gap: 10px;
+      .separador {
+        color: #e58bac;
+        letter-spacing: 10px;
+        margin: 30px 0;
       }
 
-      .galeria img {
+      .galeria {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 22px 14px;
+        padding: 15px 0;
+      }
+
+      .polaroid {
+        min-width: 0;
+        background: white;
+        padding: 7px 7px 14px;
+        box-shadow: 0 5px 15px #0002;
+        transition: 0.4s;
+        border-radius: 3px;
+      }
+
+      .polaroid:nth-child(odd) {
+        transform: rotate(-4deg);
+      }
+
+      .polaroid:nth-child(even) {
+        transform: rotate(4deg);
+      }
+
+      .polaroid:hover {
+        transform: rotate(0) scale(1.08);
+        z-index: 3;
+      }
+
+      .polaroid img {
         width: 100%;
         aspect-ratio: 3 / 4;
         object-fit: cover;
-        border: 5px solid white;
-        box-shadow: 0 5px 15px #0002;
-        transition: transform 0.4s;
+        cursor: pointer;
+        background: #ffe5ee;
       }
 
-      .galeria div {
-        flex: 1;
-        min-width: 0;
+      .polaroid span {
+        display: block;
+        font-size: 12px;
+        color: #b36b87;
+        margin-top: 7px;
       }
 
-      .galeria div:first-child {
-        transform: rotate(-5deg);
+      .razones {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
       }
 
-      .galeria div:last-child {
-        transform: rotate(5deg);
+      .razon {
+        background: linear-gradient(145deg, #fff0f5, #ffe1ed);
+        padding: 20px 10px;
+        border-radius: 18px;
+        border: 1px solid #f9c8db;
+        transition: 0.3s;
       }
 
-      .galeria img:hover {
-        transform: scale(1.1);
+      .razon:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 20px #e58bac40;
+      }
+
+      .razon span {
+        display: block;
+        font-size: 30px;
+        margin-bottom: 8px;
+      }
+
+      .razon p {
+        font-size: 13px;
       }
 
       button {
-        background: #e85c91;
+        background: linear-gradient(135deg, #ed83ab, #d94c83);
         color: white;
         border: none;
         padding: 15px 25px;
         border-radius: 30px;
-        font-size: 15px;
+        font-size: 14px;
         cursor: pointer;
-        margin-top: 30px;
+        margin-top: 25px;
+        box-shadow: 0 5px 15px #d94c8330;
         transition: 0.3s;
       }
 
       button:hover {
-        background: #c74377;
         transform: scale(1.05);
+        box-shadow: 0 8px 25px #d94c8350;
+      }
+
+      .sobre {
+        font-size: 85px;
+        display: inline-block;
+        animation: latido 2s infinite;
+        background: transparent;
+        box-shadow: none;
+        padding: 0;
+        margin: 0;
+      }
+
+      .sobre:hover {
+        background: transparent;
+        box-shadow: none;
+      }
+
+      .instruccion {
+        font-size: 12px;
+        color: #bd6485;
       }
 
       #mensaje {
         display: none;
         margin-top: 20px;
-        padding: 20px;
-        background: #ffe5ee;
-        border-radius: 15px;
+        padding: 25px 20px;
+        background: #fff0f5;
+        border: 1px dashed #e58bac;
+        border-radius: 18px;
         animation: aparecer 1s ease;
       }
 
-      footer {
-        margin-top: 30px;
-        color: #b88b9b;
-        font-size: 12px;
+      #mensaje h3 {
+        color: #c74377;
+        margin-bottom: 15px;
+        font-size: 24px;
       }
 
-      .corazon-flotante {
+      #sorpresa {
+        display: none;
+        margin-top: 20px;
+        background: #ffe6f0;
+        padding: 25px;
+        border-radius: 20px;
+        animation: aparecer 1s ease;
+      }
+
+      #sorpresa span {
+        font-size: 65px;
+      }
+
+      .firma {
+        font-style: italic;
+        color: #c74377;
+        margin-top: 20px;
+      }
+
+      .dedicatoria {
+        background: #fff0f5;
+        padding: 25px 15px;
+        border-radius: 20px;
+        border: 1px solid #f7b5cc;
+        margin-top: 30px;
+      }
+
+      .dedicatoria p {
+        font-style: italic;
+        font-size: 18px;
+      }
+
+      footer {
+        margin-top: 35px;
+        color: #b88b9b;
+        font-size: 12px;
+        line-height: 2;
+      }
+
+      .particula {
         position: fixed;
-        bottom: -50px;
-        color: #ffffff90;
         pointer-events: none;
+        z-index: 1;
+      }
+
+      .flotante {
+        bottom: -50px;
         animation: flotar linear forwards;
+      }
+
+      .petalo {
+        top: -50px;
+        animation: caer linear forwards;
+      }
+
+      .explosion {
+        z-index: 20;
+        animation: explotar 1.8s ease-out forwards;
+      }
+
+      .visor {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: #000d;
+        z-index: 100;
+        justify-content: center;
+        align-items: center;
+        padding: 25px;
+      }
+
+      .visor img {
+        max-width: 95%;
+        max-height: 85vh;
+        border: 5px solid white;
+        border-radius: 15px;
+        object-fit: contain;
+        animation: aparecer 0.4s ease;
+      }
+
+      .cerrar {
+        position: absolute;
+        top: 10px;
+        right: 20px;
+        color: white;
+        font-size: 30px;
+        padding: 5px 15px;
+        background: transparent;
+        box-shadow: none;
+      }
+
+      @keyframes fondo {
+        from {
+          background-position: 0% 50%;
+        }
+
+        to {
+          background-position: 100% 50%;
+        }
       }
 
       @keyframes latido {
@@ -151,8 +367,19 @@
         100% {
           transform: scale(1);
         }
+
         50% {
-          transform: scale(1.2);
+          transform: scale(1.15);
+        }
+      }
+
+      @keyframes brillo {
+        from {
+          box-shadow: 0 0 15px #f7a3c9;
+        }
+
+        to {
+          box-shadow: 0 0 35px #ed83ab;
         }
       }
 
@@ -161,6 +388,7 @@
           opacity: 0;
           transform: translateY(20px);
         }
+
         to {
           opacity: 1;
           transform: translateY(0);
@@ -169,8 +397,50 @@
 
       @keyframes flotar {
         to {
-          transform: translateY(-120vh) rotate(30deg);
+          transform: translateY(-120vh) rotate(45deg);
           opacity: 0;
+        }
+      }
+
+      @keyframes caer {
+        to {
+          transform: translate(80px, 115vh) rotate(360deg);
+          opacity: 0.3;
+        }
+      }
+
+      @keyframes explotar {
+        to {
+          transform: translate(var(--x), var(--y)) rotate(180deg);
+          opacity: 0;
+        }
+      }
+
+      @media (max-width: 480px) {
+        h1 {
+          font-size: 34px;
+        }
+
+        .card {
+          padding: 30px 18px;
+        }
+
+        .galeria {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation-duration: 0.01s !important;
+          animation-iteration-count: 1 !important;
+          transition: none !important;
+        }
+
+        .particula {
+          display: none;
         }
       }
     </style>
@@ -180,67 +450,440 @@
     <main class="card">
       <div class="heart">💗</div>
 
-      <div class="subtitulo">UN DETALLE PARA TI</div>
+      <div class="subtitulo">ALGO BONITO PARA ALGUIEN ESPECIAL</div>
 
       <h1>Para Jhelly</h1>
+
+      <p class="frase">Porque los pequeños detalles también cuentan...</p>
+
+      <!-- FOTO PRINCIPAL -->
 
       <img
         class="foto-principal"
         src="imagenes/j1.jfif"
         alt="Foto principal de Jhelly"
+        onclick="ampliarFoto(this.src)"
       />
 
       <p>
-        Hay personas que hacen que los días sean un poquito más bonitos. Tú eres
-        una de ellas. 🌷
+        Hay personas que llegan sin hacer demasiado ruido, pero consiguen llenar
+        de alegría los días. Tú eres una de esas personas. 🌷
       </p>
 
-      <h2>Pequeños recuerdos</h2>
+      <div class="separador">♡ ✧ ♡</div>
+
+      <h2>Nuestra galería de recuerdos 📸</h2>
+
+      <p>Hay momentos que merecen quedarse para siempre.</p>
+
+      <!-- GALERÍA DE 12 FOTOGRAFÍAS -->
 
       <div class="galeria">
-        <div>
-          <img src="imagenes/j2.jfif" alt="Recuerdo 1" />
+        <div class="polaroid">
+          <img
+            src="imagenes/j2.jfif"
+            alt="Recuerdo 1"
+            onclick="ampliarFoto(this.src)"
+          />
+          <span>Un recuerdo ♡</span>
         </div>
-        <div>
-          <img src="imagenes/j3.jfif" alt="Recuerdo 2" />
+
+        <div class="polaroid">
+          <img
+            src="imagenes/j3.jfif"
+            alt="Recuerdo 2"
+            onclick="ampliarFoto(this.src)"
+          />
+          <span>Una sonrisa ♡</span>
         </div>
-        <div>
-          <img src="imagenes/j4.jfif" alt="Recuerdo 3" />
+
+        <div class="polaroid">
+          <img
+            src="imagenes/j4.jfif"
+            alt="Recuerdo 3"
+            onclick="ampliarFoto(this.src)"
+          />
+          <span>Un instante ♡</span>
+        </div>
+
+        <div class="polaroid">
+          <img
+            src="imagenes/j5.jfif"
+            alt="Recuerdo 4"
+            onclick="ampliarFoto(this.src)"
+          />
+          <span>Un día bonito 🌷</span>
+        </div>
+
+        <div class="polaroid">
+          <img
+            src="imagenes/j6.jfif"
+            alt="Recuerdo 5"
+            onclick="ampliarFoto(this.src)"
+          />
+          <span>Tu esencia ✨</span>
+        </div>
+
+        <div class="polaroid">
+          <img
+            src="imagenes/j7.jfif"
+            alt="Recuerdo 6"
+            onclick="ampliarFoto(this.src)"
+          />
+          <span>Momentos únicos 💗</span>
+        </div>
+
+        <div class="polaroid">
+          <img
+            src="imagenes/j8.jfif"
+            alt="Recuerdo 7"
+            onclick="ampliarFoto(this.src)"
+          />
+          <span>Pequeños detalles 🦋</span>
+        </div>
+
+        <div class="polaroid">
+          <img
+            src="imagenes/j9.jfif"
+            alt="Recuerdo 8"
+            onclick="ampliarFoto(this.src)"
+          />
+          <span>Simplemente tú ♡</span>
+        </div>
+
+        <div class="polaroid">
+          <img
+            src="imagenes/j10.jfif"
+            alt="Recuerdo 9"
+            onclick="ampliarFoto(this.src)"
+          />
+          <span>Un bonito recuerdo 🌸</span>
+        </div>
+
+        <div class="polaroid">
+          <img
+            src="imagenes/j11.jfif"
+            alt="Recuerdo 10"
+            onclick="ampliarFoto(this.src)"
+          />
+          <span>Momentos especiales 💕</span>
+        </div>
+
+        <div class="polaroid">
+          <img
+            src="imagenes/j12.jfif"
+            alt="Recuerdo 11"
+            onclick="ampliarFoto(this.src)"
+          />
+          <span>Una alegría más 💐</span>
+        </div>
+
+        <div class="polaroid">
+          <img
+            src="imagenes/j13.jfif"
+            alt="Recuerdo 12"
+            onclick="ampliarFoto(this.src)"
+          />
+          <span>Para recordar siempre ♡</span>
         </div>
       </div>
 
-      <button onclick="mostrarMensaje()">Tengo algo que decirte 💌</button>
+      <div class="separador">♡ ✧ ♡</div>
+
+      <h2>Lo bonito de ser tú</h2>
+
+      <div class="razones">
+        <div class="razon">
+          <span>🌷</span>
+          <p>Tu manera de alegrar los días.</p>
+        </div>
+
+        <div class="razon">
+          <span>✨</span>
+          <p>Esa esencia que te hace única.</p>
+        </div>
+
+        <div class="razon">
+          <span>🦋</span>
+          <p>Tu forma de ser tú misma.</p>
+        </div>
+
+        <div class="razon">
+          <span>💗</span>
+          <p>Los pequeños momentos que compartimos.</p>
+        </div>
+
+        <div class="razon">
+          <span>🌸</span>
+          <p>Tu manera de ver el mundo.</p>
+        </div>
+
+        <div class="razon">
+          <span>🌙</span>
+          <p>Todos esos detalles que te hacen especial.</p>
+        </div>
+      </div>
+
+      <div class="dedicatoria">
+        <p>
+          "La vida está llena de pequeños instantes que terminan convirtiéndose
+          en grandes recuerdos."
+        </p>
+        <div class="heart">💕</div>
+      </div>
+
+      <div class="separador">♡ ✧ ♡</div>
+
+      <h2>Una cartita para ti</h2>
+
+      <button
+        class="sobre"
+        id="sobre"
+        onclick="mostrarMensaje()"
+        aria-label="Abrir carta"
+      >
+        💌
+      </button>
+
+      <p class="instruccion">Toca el sobre para descubrir su contenido.</p>
 
       <div id="mensaje">
-        <p>
-          Nunca olvides lo especial que eres. Mereces muchos momentos bonitos.
-          Espero que este pequeño detalle te saque una sonrisa. 💗
-        </p>
+        <h3>Querida Jhelly 🌸</h3>
+
+        <p id="textoCarta"></p>
+
+        <p class="firma">Con mucho cariño, especialmente para ti. ♡</p>
       </div>
 
-      <footer>Hecho especialmente para ti ♡</footer>
+      <div class="separador">♡ ✧ ♡</div>
+
+      <h2>Una última cosita...</h2>
+
+      <p>Porque todavía queda una pequeña sorpresa esperando por ti.</p>
+
+      <button onclick="mostrarSorpresa()">Descubrir mi sorpresa 🎁</button>
+
+      <div id="sorpresa">
+        <span>💐</span>
+
+        <h2>¡Estas flores son para ti!</h2>
+
+        <p>
+          Que nunca te falten motivos para sonreír, sueños por cumplir y
+          momentos que guardar en el corazón.
+        </p>
+
+        <p class="firma">Nunca olvides lo especial que eres, Jhelly.</p>
+      </div>
+
+      <div class="separador">♡ ✧ ♡</div>
+
+      <footer>
+        Hecho especialmente para Jhelly 💗
+        <br />
+        Un pequeño detalle para un bonito recuerdo.
+        <br />
+        ✨ 2026 ✨
+      </footer>
     </main>
 
+    <!-- VISOR PARA AMPLIAR LAS FOTOGRAFÍAS -->
+
+    <div class="visor" id="visor" onclick="cerrarFoto()">
+      <button class="cerrar" aria-label="Cerrar fotografía">×</button>
+
+      <img id="fotoAmpliada" alt="Fotografía ampliada" />
+    </div>
+
     <script>
+      let cartaAbierta = false;
+
+      const reducirMovimiento = window.matchMedia(
+        "(prefers-reduced-motion: reduce)",
+      ).matches;
+
+      const carta =
+        "Quería regalarte algo diferente, algo que pudieras " +
+        "guardar y visitar cuando quisieras. " +
+        "A veces los detalles más sencillos son los que tienen " +
+        "mayor significado. Espero que esta pequeña página " +
+        "te recuerde lo especial que eres y consiga regalarte " +
+        "una sonrisa. Deseo que la vida te sorprenda con " +
+        "muchas cosas bonitas, que cumplas tus sueños y que " +
+        "nunca pierdas esa esencia que te hace única. 💗";
+
       function mostrarMensaje() {
+        if (cartaAbierta) return;
+
+        cartaAbierta = true;
+
+        document.getElementById("sobre").textContent = "💖";
+
         document.getElementById("mensaje").style.display = "block";
+
+        const texto = document.getElementById("textoCarta");
+
+        const letras = Array.from(carta);
+
+        let i = 0;
+
+        if (reducirMovimiento) {
+          texto.textContent = carta;
+          return;
+        }
+
+        function escribir() {
+          if (i < letras.length) {
+            texto.textContent += letras[i];
+
+            i++;
+
+            setTimeout(escribir, 35);
+          }
+        }
+
+        escribir();
+
+        explosionCorazones();
       }
+
+      function mostrarSorpresa() {
+        document.getElementById("sorpresa").style.display = "block";
+
+        explosionCorazones();
+
+        document.getElementById("sorpresa").scrollIntoView({
+          behavior: reducirMovimiento ? "auto" : "smooth",
+          block: "center",
+        });
+      }
+
+      function ampliarFoto(src) {
+        document.getElementById("fotoAmpliada").src = src;
+
+        document.getElementById("visor").style.display = "flex";
+
+        document.body.style.overflow = "hidden";
+      }
+
+      function cerrarFoto() {
+        document.getElementById("visor").style.display = "none";
+
+        document.body.style.overflow = "";
+      }
+
+      document.addEventListener("keydown", function (evento) {
+        if (evento.key === "Escape") {
+          cerrarFoto();
+        }
+      });
 
       function crearCorazon() {
         const corazon = document.createElement("div");
 
-        corazon.className = "corazon-flotante";
-        corazon.innerHTML = "♥";
+        const figuras = ["♡", "♥", "✧", "✨", "💗"];
+
+        corazon.className = "particula flotante";
+
+        corazon.textContent =
+          figuras[Math.floor(Math.random() * figuras.length)];
+
         corazon.style.left = Math.random() * 100 + "vw";
-        corazon.style.fontSize = Math.random() * 25 + 15 + "px";
-        corazon.style.animationDuration = "6s";
+
+        corazon.style.color = "#ffffffb0";
+
+        corazon.style.fontSize = Math.random() * 20 + 15 + "px";
+
+        corazon.style.animationDuration = "7s";
 
         document.body.appendChild(corazon);
 
-        setTimeout(() => corazon.remove(), 6000);
+        setTimeout(() => corazon.remove(), 7000);
       }
 
-      setInterval(crearCorazon, 700);
+      function crearPetalo() {
+        const petalo = document.createElement("div");
+
+        petalo.className = "particula petalo";
+
+        petalo.textContent = "🌸";
+
+        petalo.style.left = Math.random() * 100 + "vw";
+
+        petalo.style.fontSize = Math.random() * 15 + 10 + "px";
+
+        petalo.style.animationDuration = "9s";
+
+        document.body.appendChild(petalo);
+
+        setTimeout(() => petalo.remove(), 9000);
+      }
+
+      function explosionCorazones() {
+        if (reducirMovimiento) return;
+
+        const figuras = ["💗", "🌸", "✨", "💕", "🦋"];
+
+        for (let i = 0; i < 40; i++) {
+          const corazon = document.createElement("div");
+
+          corazon.className = "particula explosion";
+
+          corazon.textContent =
+            figuras[Math.floor(Math.random() * figuras.length)];
+
+          corazon.style.left = "50vw";
+
+          corazon.style.top = "50vh";
+
+          corazon.style.fontSize = Math.random() * 20 + 15 + "px";
+
+          corazon.style.setProperty(
+            "--x",
+            (Math.random() - 0.5) * window.innerWidth + "px",
+          );
+
+          corazon.style.setProperty(
+            "--y",
+            (Math.random() - 0.5) * window.innerHeight + "px",
+          );
+
+          document.body.appendChild(corazon);
+
+          setTimeout(() => corazon.remove(), 1800);
+        }
+      }
+
+      if (!reducirMovimiento) {
+        setInterval(crearCorazon, 700);
+
+        setInterval(crearPetalo, 1100);
+      }
+      function mostrarRamo() {
+        if (reducirMovimiento) return;
+
+        const ramo = document.createElement("div");
+
+        ramo.className = "ramo-sorpresa";
+
+        ramo.innerHTML = `
+    <img src="file:///C:/Users/Josmar/Downloads/4yCeNSM2gNdwHYyuImeIrYM3HjaT8aOThJSq3jD51wYMZsz29XaeN7qSxl1KDNEY3TloWQnR6dPz1KaO10eoCEIaAp_4AFqDb0lpTYmn-i1pjQFLm_st1lQ-aHoEl0w9C0FkRj2zy4jUfbz3h8XfrjUgBlmA_-GV2JDjldjdTgTBQrtqInBHv4yoNsYzU_lh.png" alt="Ramo de flores">
+
+    <h3>Estas flores son para ti, Jhelly 💗</h3>
+
+    <p>Un pequeño detalle para alegrar tu día.</p>
+  `;
+
+        document.body.appendChild(ramo);
+
+        setTimeout(() => ramo.remove(), 6000);
+      }
+
+      // Mostrar el primer ramo después de 10 segundos
+      setTimeout(mostrarRamo, 5000);
+
+      // Mostrar otro ramo cada 40 segundos
+      setInterval(mostrarRamo, 20000);
     </script>
   </body>
 </html>
